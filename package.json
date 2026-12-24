@@ -1,0 +1,27 @@
+{
+    "name": "eaglebot",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "lint": "bun x --bun eslint",
+        "typecheck": "bun check -p ./src/index.ts",
+        "build": "bun build ./src/index.ts --outdir ./dist --tsconfig-override ./tsconfig.build.json",
+
+        "start": "bun x --bun ./src/index.ts"
+    },
+    "dependencies": {
+        "@discordeno/bot": "^21.0.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@stylistic/eslint-plugin": "^5.10.0",
+        "@suil0304/suil-lints": "https://github.com/suil0304/suil-lints/releases/download/v0.4.0/suil0304-suil-lints-0.4.0.tgz",
+        "@types/bun": "latest",
+        "@typescript/native": "npm:typescript@^7.0.2",
+        "eslint": "^10.13.0",
+        "typescript-eslint": "^8.72.1"
+    },
+    "peerDependencies": {
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
+    }
+}
