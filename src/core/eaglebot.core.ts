@@ -2,7 +2,7 @@
 import { createBot, InteractionTypes } from "@discordeno/bot";
 
 // @eaglebot/types
-import type { ExtractDesiredProperties, ExtractDesiredPropertiesBehavior, BotData } from "@eaglebot/types/bot";
+import type { ExtractDesiredProperties, ExtractDesiredPropertiesBehavior, BotData } from "../types/index.ts";
 
 // eaglebot
 import { CommandManager } from "./command-manager.core.ts";
@@ -13,7 +13,7 @@ import type { EagleBotUser } from "./type.core.ts";
 
 function __getBot(commandManager:CommandManager, commandHandler:CommandHandler, getBotData:() => BotData<EagleBotProps, EagleBotPropsBehavior>) {
     const bot = createBot({
-        token: Deno.env.get("BOT_TOKEN")!,
+        token: process.env["BOT_TOKEN"]!,
         events: {
             ready: (payload, _) => {
                 bot.logger.info(`[Log In]: Logged in as ${payload.user.username} (${payload.user.id})`);

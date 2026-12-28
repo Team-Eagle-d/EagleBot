@@ -6,11 +6,22 @@
         "lint": "bun x --bun eslint",
         "typecheck": "bun check -p ./src/index.ts",
         "build": "bun build ./src/index.ts --outdir ./dist --tsconfig-override ./tsconfig.build.json",
-
-        "start": "bun x --bun ./src/index.ts"
+        "start": "cross-env NODE_ENV=\"production\" bun x --bun ./dist/index.ts",
+        "start:dev": "cross-env NODE_ENV=\"development\" bun x --bun ./dist/index.ts",
+        "dev": "cross-env NODE_ENV=\"development\" bun x --bun ./src/index.ts",
+        "dev:production": "cross-env NODE_ENV=\"production\" bun x --bun ./src/index.ts",
+        "make": "bun x --bun kysely-ctl migrate:make",
+        "migrate": "bun x --bun kysely-ctl migrate:latest",
+        "rollback": "bun x --bun kysely-ctl migrate:rollback",
+        "up": "bun x --bun kysely-ctl migrate:up",
+        "down": "bun x --bun kysely-ctl migrate",
+        "list": "bun x --bun kysely-ctl migrate:list"
     },
     "dependencies": {
-        "@discordeno/bot": "^21.0.0"
+        "@discordeno/bot": "^21.0.0",
+        "@eaglebot/database": "https://github.com/Team-Eagle-d/eaglebot-database/releases/download/v0.1.2/eaglebot-database-0.1.2.tgz",
+        "@eaglebot/utils": "https://github.com/Team-Eagle-d/eaglebot-utils/releases/download/v0.1.0/eaglebot-utils-0.1.0.tgz",
+        "kysely": "^0.29.10"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
@@ -18,7 +29,9 @@
         "@suil0304/suil-lints": "https://github.com/suil0304/suil-lints/releases/download/v0.4.0/suil0304-suil-lints-0.4.0.tgz",
         "@types/bun": "latest",
         "@typescript/native": "npm:typescript@^7.0.2",
+        "cross-env": "^10.1.0",
         "eslint": "^10.13.0",
+        "kysely-ctl": "^0.22.0",
         "typescript-eslint": "^8.72.1"
     },
     "peerDependencies": {

@@ -2,7 +2,7 @@
 import type { Interaction, Member, SetupDesiredProps, User } from "@discordeno/bot";
 
 // @eaglebot/types
-import type { CommandFileDefault } from "@eaglebot/types/bot"; 
+import type { CommandFileDefault } from "../types/index.ts"; 
 
 // eaglebot
 import type * as eaglebot from "./eaglebot.core.ts";

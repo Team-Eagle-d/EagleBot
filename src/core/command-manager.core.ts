@@ -1,12 +1,14 @@
 // @eaglebot/types
-import type { CommandVisualData } from "@eaglebot/types/bot";
+import type { CommandVisualData } from "../types/index.ts";
 
 // eaglebot derived types
 import type { EagleBotCommandFileDefault, EagleBotLogger } from "./type.core.ts";
 import type { EagleBotType } from "./eaglebot.core.ts";
 
-// @std
-import { join, toFileUrl } from "@std/path";
+// node standards
+import { join } from "path";
+import { pathToFileURL } from "url";
+import { readdir } from "fs/promises";
 
 // final class
 // 싱글톤 디자인 패턴을 사용합니다.
@@ -31,8 +33,8 @@ export class CommandManager {
 
     public async setUpCommandMap(logger?:EagleBotLogger):Promise<void> {
         const folderPath = join(import.meta.dirname ?? "", "../commands");
-        for(const file of Deno.readDirSync(folderPath)) {
-            const commandFile = (await import(toFileUrl(join(folderPath, file.name)).href));
+        for(const file of await readdir(folderPath, { withFileTypes: true })) {
+            const commandFile = (await import(pathToFileURL(join(folderPath, file.name)).href));
 
             if(!commandFile.id
             || typeof commandFile.id !== "string") {
@@ -110,11 +112,11 @@ export class CommandManager {
             }
         );
 
-        if(Deno.env.get("APP_ENV") === "production") {
+        if(process.env["APP_ENV"] === "production") {
             await bot.helpers.upsertGlobalApplicationCommands(commandDatas);
         }
-        else if(Deno.env.get("APP_ENV") === "development") {
-            await bot.helpers.upsertGuildApplicationCommands(Deno.env.get("TEST_GUILD_ID")!, commandDatas);
+        else if(process.env["APP_ENV"] === "development") {
+            await bot.helpers.upsertGuildApplicationCommands(process.env["TEST_GUILD_ID"]!, commandDatas);
         }
 
         logger?.info(`[Upsert Command]: Update/Insert 완료.`);

@@ -1,4 +1,4 @@
-import { join } from "@std/path";
+import { join } from "path";
 
 export const UNKNOWN_IMAGE_ATTACHMENT_NAME = "unknown.png";
 export const UNKNOWN_IMAGE_ATTACHMENT_URL = `attachment://${UNKNOWN_IMAGE_ATTACHMENT_NAME}`;

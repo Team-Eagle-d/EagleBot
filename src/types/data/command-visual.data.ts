@@ -1,4 +1,4 @@
-import type { CategoryType } from "@eaglebot/constants/bot";
+import type { CategoryType } from "../../enums/index.ts";
 
 export type CommandVisualData = {
     readonly "name":string,
